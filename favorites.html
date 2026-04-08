@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safar | Saved</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy">
+          <strong>Safar</strong>
+          <span>AI travel planner</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a data-nav href="./index.html">Home</a>
+        <a data-nav href="./explore.html">Explore</a>
+        <a data-nav href="./map.html">Map</a>
+        <a data-nav href="./favorites.html">Saved</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="ghost-button button-sm" href="./index.html#planner">Get Started</a>
+      </div>
+    </header>
+
+    <main class="favorites-layout">
+      <section class="page-header reveal">
+        <p class="eyebrow">Saved places</p>
+        <h1>Keep your short list ready for the next trip.</h1>
+        <p>Saved destinations are stored locally in the browser so they stay available between visits.</p>
+      </section>
+
+      <section class="page-section">
+        <div class="favorites-grid" data-favorites-grid></div>
+        <div class="empty-state" data-favorites-empty hidden>
+          <h3>No destinations saved yet.</h3>
+          <p class="muted">Use the heart button anywhere on the site to save a place for later.</p>
+          <a class="button button-sm" href="./explore.html">Explore destinations</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-note">Favorites are stored in localStorage, so they stay available between visits.</p>
+    </footer>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./main.js"></script>
+  <script src="./favorites.js"></script>
+</body>
+</html>

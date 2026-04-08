@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safar | Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy">
+          <strong>Safar</strong>
+          <span>Travel planner</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a data-nav href="./index.html">Home</a>
+        <a data-nav href="./explore.html">Explore</a>
+        <a data-nav href="./map.html">Map</a>
+        <a data-nav href="./favorites.html">Saved</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="ghost-button button-sm" type="button" data-auth-open data-user-pill>Login</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero hero-cinematic reveal" id="top">
+        <div class="hero-about">
+          <p class="eyebrow">One travel app</p>
+          <h1>to replace them all</h1>
+          <p class="hero-about-copy">
+            Streamline every aspect of your trip - from itinerary planning and travel budgeting to packing and wanderlust sharing.
+          </p>
+          <div class="hero-actions">
+            <button class="button" type="button" data-auth-open>Get Started</button>
+            <a class="ghost-button" href="#selection">Browse destinations</a>
+          </div>
+          <div class="hero-stats">
+            <div class="metric">
+              <strong>Plan</strong>
+              <span>Create day-by-day trips in a simple layout.</span>
+            </div>
+            <div class="metric">
+              <strong>Budget</strong>
+              <span>Keep travel costs easy to review.</span>
+            </div>
+            <div class="metric">
+              <strong>Pack</strong>
+              <span>Remember the small things before you go.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="preview-shell">
+            <div class="preview-panel">
+              <div class="preview-top">
+                <div>
+                  <p class="eyebrow">Trip features</p>
+                  <h3>Everything stays in one place</h3>
+                </div>
+                <span class="chip active">Basic theme</span>
+              </div>
+              <div class="preview-row">
+                <span class="tiny-label">Planner</span>
+                <strong>Build a day-by-day trip</strong>
+              </div>
+              <div class="preview-row">
+                <span class="tiny-label">Lists</span>
+                <strong>Keep places, notes, and ideas together</strong>
+              </div>
+              <div class="preview-row">
+                <span class="tiny-label">Saved</span>
+                <strong>Return to favorite destinations anytime</strong>
+              </div>
+            </div>
+            <div class="hero-feature-grid" data-hero-feature-grid></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="planner">
+        <div class="section-intro reveal">
+          <div>
+            <p class="eyebrow">Trip planner</p>
+            <h2>Choose a trip length, pace, and budget.</h2>
+          </div>
+        </div>
+        <div class="planner-grid">
+          <form class="planner-form reveal" data-planner-form>
+            <div class="filter-group">
+              <label for="plannerDestination">Destination</label>
+              <select class="select" id="plannerDestination"></select>
+            </div>
+            <div class="planner-controls">
+              <div class="filter-group" style="flex:1 1 160px;">
+                <label for="plannerDays">Trip length</label>
+                <select class="select" id="plannerDays">
+                  <option value="2">2 days</option>
+                  <option value="3" selected>3 days</option>
+                  <option value="4">4 days</option>
+                  <option value="5">5 days</option>
+                  <option value="7">7 days</option>
+                </select>
+              </div>
+              <div class="filter-group" style="flex:1 1 160px;">
+                <label for="plannerPace">Travel pace</label>
+                <select class="select" id="plannerPace">
+                  <option value="slow">Relaxed</option>
+                  <option value="balanced" selected>Balanced</option>
+                  <option value="packed">Packed</option>
+                </select>
+              </div>
+            </div>
+            <div class="filter-group">
+              <label for="plannerBudget">Budget level</label>
+              <select class="select" id="plannerBudget">
+                <option value="budget">Low budget</option>
+                <option value="mid-range" selected>Mid-range</option>
+                <option value="premium">Premium</option>
+              </select>
+            </div>
+            <div class="button-row">
+              <button class="button" type="submit">Generate itinerary</button>
+              <button class="ghost-button" type="button" data-copy-prompt>Copy trip prompt</button>
+            </div>
+          </form>
+          <article class="planner-output reveal" data-planner-output></article>
+        </div>
+      </section>
+
+      <section class="page-section" id="selection">
+        <div class="section-intro reveal">
+          <div>
+            <p class="eyebrow">Destination picker</p>
+            <h2>Select the trip from the map or the grid.</h2>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="map-panel reveal">
+            <div class="india-map" data-selection-map>
+              <svg class="india-svg" viewBox="0 0 500 620" aria-hidden="true">
+                <path fill="rgba(15,118,110,0.12)" stroke="rgba(18,22,29,0.16)" stroke-width="2"
+                  d="M182 53l41 20 31-8 34 18 44 2 18 26 23 7 12 45-26 27 7 31 34 43-10 31 15 35-18 26-21 11-9 33-29 22-11 30 12 26-22 31-9 44-29 10-24-13-20 8-30-19-17-35-29-23-8-47-28-31-28-8-12-30 10-33-26-23 7-39-18-35 21-18 2-41 31-18 12-26 33-10 28-30z"/>
+              </svg>
+            </div>
+          </div>
+          <aside class="map-side">
+            <article class="panel reveal">
+              <p class="eyebrow">Selected destination</p>
+              <div data-selected-destination></div>
+            </article>
+            <article class="panel reveal">
+              <p class="eyebrow">Grid selection</p>
+              <div class="selection-grid" data-destination-grid></div>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="section-intro reveal">
+          <div>
+            <p class="eyebrow">Features</p>
+            <h2>Simple features for planning, budgeting, and packing.</h2>
+          </div>
+        </div>
+        <div class="feature-grid" data-feature-grid></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <strong>Safar</strong>
+          <p>Simple travel planning with useful tools and clear spacing.</p>
+        </div>
+        <div>
+          <strong>Product</strong>
+          <p>Features</p>
+          <p>Planner</p>
+          <p>Saved trips</p>
+        </div>
+        <div>
+          <strong>Company</strong>
+          <p>About</p>
+          <p>Contact</p>
+          <p>Help</p>
+        </div>
+        <div>
+          <strong>More</strong>
+          <p>Budget</p>
+          <p>Packing</p>
+          <p>Notes</p>
+        </div>
+      </div>
+      <p class="footer-note">&copy; 2026 Safar. Built as a basic travel website project.</p>
+    </footer>
+  </div>
+
+  <div class="modal" data-auth-modal>
+    <div class="modal-card auth-card">
+      <button class="modal-close" type="button" data-auth-close>&times;</button>
+      <p class="eyebrow">Welcome</p>
+      <h3>Save your profile</h3>
+      <p class="muted">Enter your name and email so Safar can keep your info on this device.</p>
+      <form class="auth-form" data-auth-form>
+        <div class="filter-group">
+          <label for="userName">Full name</label>
+          <input class="input" id="userName" name="name" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="filter-group">
+          <label for="userEmail">Email</label>
+          <input class="input" id="userEmail" name="email" type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="button-row">
+          <button class="button" type="submit">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" data-modal>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-modal-close>&times;</button>
+      <p class="eyebrow">Trip prompt</p>
+      <h3 data-modal-title></h3>
+      <div data-modal-body></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./main.js"></script>
+  <script src="./home.js"></script>
+</body>
+</html>

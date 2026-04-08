@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safar | Explore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy">
+          <strong>Safar</strong>
+          <span>AI travel planner</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a data-nav href="./index.html">Home</a>
+        <a data-nav href="./explore.html">Explore</a>
+        <a data-nav href="./map.html">Map</a>
+        <a data-nav href="./favorites.html">Saved</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="ghost-button button-sm" href="./index.html#planner">Get Started</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-header reveal">
+        <p class="eyebrow">Explore destinations</p>
+        <h1>Search, filter, and compare places instantly.</h1>
+        <p>Use the same clean system to browse destinations by region, style, and budget.</p>
+      </section>
+
+      <section class="page-section search-layout">
+        <aside class="search-panel reveal">
+          <div class="filter-group">
+            <label for="searchInput">Search destination</label>
+            <input class="input" id="searchInput" type="search" placeholder="Search by city or state">
+          </div>
+          <div class="filter-group">
+            <label for="regionFilter">Region</label>
+            <select class="select" id="regionFilter">
+              <option value="All">All regions</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="styleFilter">Travel style</label>
+            <select class="select" id="styleFilter">
+              <option value="All">All styles</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="budgetFilter">Budget</label>
+            <select class="select" id="budgetFilter">
+              <option value="All">All budgets</option>
+            </select>
+          </div>
+          <button class="ghost-button" type="button" data-reset-filters>Reset filters</button>
+        </aside>
+
+        <div>
+          <div class="results-head reveal">
+            <div>
+              <p class="eyebrow">Results</p>
+              <h2>Travel portfolio grid</h2>
+            </div>
+            <p class="muted" data-results-count></p>
+          </div>
+          <div class="destination-grid" data-search-results></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-note">Client-side filters keep the experience fast and offline-friendly.</p>
+    </footer>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./main.js"></script>
+  <script src="./search.js"></script>
+</body>
+</html>

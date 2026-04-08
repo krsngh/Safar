@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safar | Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy">
+          <strong>Safar</strong>
+          <span>AI travel planner</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a data-nav href="./index.html">Home</a>
+        <a data-nav href="./explore.html">Explore</a>
+        <a data-nav href="./map.html">Map</a>
+        <a data-nav href="./favorites.html">Saved</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="ghost-button button-sm" href="./index.html#planner">Get Started</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-header reveal">
+        <p class="eyebrow">Destination lookup</p>
+        <h1>Search places on a real map.</h1>
+        <p>MapLibre renders the map, while Nominatim powers free place search without Google.</p>
+      </section>
+
+      <section class="page-section map-layout map-layout-real">
+        <div class="map-panel reveal">
+          <div class="map-toolbar">
+            <div class="filter-group map-search-group">
+              <label for="mapSearch">Search location</label>
+              <input class="input" id="mapSearch" type="search" placeholder="Search a city, landmark, or neighborhood">
+            </div>
+            <button class="button button-sm" type="button" data-map-clear>Clear</button>
+          </div>
+          <div class="map-canvas" id="mapCanvas"></div>
+        </div>
+
+        <aside class="map-side reveal">
+          <article class="panel">
+            <p class="eyebrow">Search results</p>
+            <div class="location-list" data-map-results></div>
+          </article>
+          <article class="panel">
+            <p class="eyebrow">Selected place</p>
+            <div data-map-details></div>
+          </article>
+          <article class="panel">
+            <p class="eyebrow">Quick destinations</p>
+            <div class="location-list" data-map-quick-picks></div>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-note">OpenStreetMap data and Nominatim keep the experience lightweight and free.</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.js"></script>
+  <script src="./data.js"></script>
+  <script src="./main.js"></script>
+  <script src="./map.js"></script>
+</body>
+</html>
