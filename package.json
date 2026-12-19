@@ -5,6 +5,10 @@
   "description": "Safar travel planner website with Gemini itinerary generation and MapLibre/Nominatim search.",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }
