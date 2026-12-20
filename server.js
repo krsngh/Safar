@@ -276,9 +276,34 @@ async function handlePlaceReverse(req, res, url) {
   }
 }
 
+// Maps a decoded URL path to a file inside rootDir. Returns null for paths
+// that escape the project folder or point at dotfiles such as .env or .git.
+function resolveStaticPath(pathname) {
+  const filePath = path.join(rootDir, pathname === "/" ? "/index.html" : pathname);
+  const relativePath = path.relative(rootDir, filePath);
+
+  if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+    return null;
+  }
+
+  if (relativePath.split(path.sep).some((segment) => segment.startsWith("."))) {
+    return null;
+  }
+
+  return filePath;
+}
+
 const server = http.createServer(async (req, res) => {
   const requestUrl = new URL(req.url, `http://${req.headers.host || `localhost:${port}`}`);
-  const pathname = decodeURIComponent(requestUrl.pathname);
+
+  let pathname;
+  try {
+    pathname = decodeURIComponent(requestUrl.pathname);
+  } catch {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Bad request");
+    return;
+  }
 
   if (pathname === "/api/itinerary" && req.method === "POST") {
     await handleGeminiRequest(req, res);
@@ -295,8 +320,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  let filePath = pathname === "/" ? "/index.html" : pathname;
-  filePath = path.join(rootDir, filePath);
+  const filePath = resolveStaticPath(pathname);
+  if (!filePath) {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Not found");
+    return;
+  }
 
   try {
     const stat = await fs.stat(filePath);
@@ -311,6 +340,10 @@ const server = http.createServer(async (req, res) => {
   serveStaticFile(res, filePath);
 });
 
-server.listen(port, () => {
-  console.log(`Safar is running at http://localhost:${port}`);
-});
+if (require.main === module) {
+  server.listen(port, () => {
+    console.log(`Safar is running at http://localhost:${port}`);
+  });
+}
+
+module.exports = { server };
