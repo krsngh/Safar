@@ -3,6 +3,16 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { URL } = require("node:url");
 
+// Load settings from .env (see .env.example). Variables already set in the
+// environment win, and a missing .env file is fine.
+try {
+  process.loadEnvFile(path.join(__dirname, ".env"));
+} catch (error) {
+  if (error.code !== "ENOENT") {
+    throw error;
+  }
+}
+
 const port = Number(process.env.PORT || 3000);
 const rootDir = __dirname;
 const geminiApiKey = process.env.GEMINI_API_KEY;
