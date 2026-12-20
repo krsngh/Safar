@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import fs from "node:fs/promises";
 import os from "node:os";
@@ -55,5 +56,41 @@ describe("static file server", () => {
 
     const followUp = await fetch(`${baseUrl}/`);
     expect(followUp.status).toBe(200);
+  });
+});
+
+describe(".env loading", () => {
+  // Runs a copy of server.js in a temp folder and prints the env vars it sees.
+  async function readEnvWith(envFileContents, extraEnv = {}) {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), "safar-env-"));
+    try {
+      await fs.copyFile(path.join(projectDir, "server.js"), path.join(dir, "server.js"));
+      if (envFileContents !== null) {
+        await fs.writeFile(path.join(dir, ".env"), envFileContents);
+      }
+      const env = { ...process.env };
+      delete env.GEMINI_API_KEY;
+      delete env.PORT;
+      Object.assign(env, extraEnv);
+      const output = execFileSync(process.execPath, [
+        "-e",
+        "require('./server.js'); console.log(JSON.stringify({ key: process.env.GEMINI_API_KEY ?? null, port: process.env.PORT ?? null }))"
+      ], { cwd: dir, env, encoding: "utf8" });
+      return JSON.parse(output);
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  }
+
+  it("reads GEMINI_API_KEY and PORT from .env next to server.js", async () => {
+    expect(await readEnvWith("GEMINI_API_KEY=from-file\nPORT=4321\n")).toEqual({ key: "from-file", port: "4321" });
+  });
+
+  it("lets variables already in the environment override .env", async () => {
+    expect(await readEnvWith("GEMINI_API_KEY=from-file\n", { GEMINI_API_KEY: "from-shell" })).toMatchObject({ key: "from-shell" });
+  });
+
+  it("starts without a .env file", async () => {
+    expect(await readEnvWith(null)).toEqual({ key: null, port: null });
   });
 });
