@@ -197,7 +197,8 @@ async function handlePlaceSearch(req, res, url) {
     return;
   }
 
-  const limit = Math.max(1, Math.min(10, Number(url.searchParams.get("limit") || 6)));
+  const requestedLimit = Number.parseInt(url.searchParams.get("limit"), 10);
+  const limit = Number.isNaN(requestedLimit) ? 6 : Math.max(1, Math.min(10, requestedLimit));
   const nominatimUrl = new URL("https://nominatim.openstreetmap.org/search");
   nominatimUrl.searchParams.set("format", "jsonv2");
   nominatimUrl.searchParams.set("addressdetails", "1");
